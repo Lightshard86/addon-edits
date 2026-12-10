@@ -692,7 +692,7 @@ readAltRanges = function(tip)
             local isDps = prefix:lower():find("damage per second", 1, true)
             if value then
                 local bonus = suffix:match("^%s*%+%s*(%d+%.?%d*)")
-                if bonus and (isDps or value > high) then
+                if bonus then
                     baseValue = tonumber(string.format("%.1f", value - tonumber(bonus)))
                 end
             end
